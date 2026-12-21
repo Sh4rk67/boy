@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochi Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f7;--blush:#ffd9e6;--petal:#ffb8d1;--rose:#f2669a;--berry:#b02a63;--ink:#5b2342;--cream:#fffaf3;--lilac:#e6d9ff;
+--head:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;min-height:100vh;overflow-x:hidden;
+background-image:radial-gradient(circle at 1px 1px,#ffc9dc 1.5px,transparent 0);background-size:26px 26px}
+h1,h2{font-family:var(--head);font-weight:600;line-height:1.1}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 60px;position:relative;z-index:2}
+nav{display:flex;align-items:center;gap:10px;padding:18px 0;font-family:var(--head);font-size:1.3rem;font-weight:600}
+nav i{font-style:normal;background:var(--rose);color:#fff;border-radius:50% 50% 50% 12px;width:36px;height:36px;display:grid;place-items:center;font-size:1rem}
+.hello{margin:10px 0 22px}
+.hello h1{font-size:clamp(2.3rem,10vw,3.2rem);color:var(--berry)}
+.hello p{margin-top:10px;font-size:1.08rem;opacity:.9}
+.btn{font-family:var(--head);font-size:1.1rem;font-weight:500;border:0;cursor:pointer;background:var(--rose);color:#fff;width:100%;
+padding:15px 26px;border-radius:99px;box-shadow:0 5px 0 var(--berry);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--berry)}
+.btn:active{transform:translateY(5px);box-shadow:none}
+.btn:disabled{opacity:.7;cursor:wait}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.pic{margin:34px 4px 30px;position:relative;transform:rotate(-3deg);background:#fff;border:4px solid #fff;border-radius:30px;
+box-shadow:0 10px 0 var(--petal),0 18px 30px rgba(176,42,99,.18);overflow:hidden;aspect-ratio:16/10}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;font-family:var(--head);
+background:linear-gradient(135deg,#ff9dc0,#ffd9e6 60%,#e6d9ff);color:#fff;font-size:1.4rem}
+.pic .ph b{display:block;font-size:4rem;line-height:1.1}
+.bow{position:absolute;top:-6px;right:6px;font-size:2.6rem;transform:rotate(18deg);z-index:3;filter:drop-shadow(0 3px 0 rgba(176,42,99,.25))}
+.pic-wrap{position:relative}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:28px 28px 28px 8px;padding:24px;box-shadow:8px 8px 0 var(--blush)}
+.panel h2{font-size:1.5rem;color:var(--berry);margin-bottom:6px}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--cream);border:2px solid var(--petal);border-radius:16px;padding:13px 16px}
+input:focus{outline:3px solid var(--rose);border-color:var(--rose)}
+.hint{font-size:.86rem;opacity:.8;margin:6px 0 16px}
+.err{color:#b3123c;font-weight:700;margin-top:10px;min-height:1.3em}
+.codebox{margin-top:20px;background:var(--lilac);border-radius:22px;padding:22px;text-align:center;display:none}
+.codebox.on{display:block;animation:pop .4s both}
+.code{font-family:var(--head);font-size:2.4rem;letter-spacing:.16em;color:var(--berry);font-weight:600;margin:4px 0 10px}
+.steps{text-align:left;font-size:.94rem;padding-left:20px}
+.steps li{margin:3px 0}
+.tip{margin-top:22px;text-align:center;font-size:.88rem;opacity:.8}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+/* pétalos */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.p{position:absolute;top:-30px;width:12px;height:16px;background:var(--petal);border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){#petals{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<div class="wrap">
+  <nav><i>♡</i><span class="botname">Mochi Bot</span></nav>
+
+  <header class="hello">
+    <h1>Holi 🌸</h1>
+    <p>Conecta tu número y mete el bot a tu chat o a tus grupos. Tarda como un minutito.</p>
+  </header>
+
+  <div class="panel" id="conectar">
+    <h2>Vincular mi número</h2>
+    <form id="pairForm" novalidate>
+      <label for="num">Tu número de WhatsApp</label>
+      <input id="num" inputmode="numeric" autocomplete="tel" placeholder="58412XXXXXXX">
+      <div class="hint">Con código de país, solo números y sin el +.</div>
+      <button class="btn" type="submit" id="pairBtn">Dame mi código</button>
+      <div class="err" id="pairErr" role="alert"></div>
+    </form>
+    <div class="codebox" id="codebox" aria-live="polite"></div>
+  </div>
+
+  <div class="pic-wrap">
+    <div class="bow" aria-hidden="true">🎀</div>
+    <div class="pic" id="pic"></div>
+  </div>
+
+  <p class="tip">Mejor usa un número secundario, por si WhatsApp se pone intenso 🙈<br>Los comandos los ves en el chat con /menu</p>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const BOT_NAME = "Mochi Bot";
+const IMG_URL  = "";   // link de tu imagen o gif (opcional)
+const API_URL  = "https://mmmm-no-se-production.up.railway.app";   // servidor del bot
+/* ================== */
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.botname').forEach(e=>e.textContent=BOT_NAME);
+document.title=BOT_NAME;
+const pic=$('pic');
+if(IMG_URL){const i=new Image();i.alt='';i.src=IMG_URL;pic.appendChild(i);}
+else pic.innerHTML='<div class="ph"><div><b>🌸</b>'+BOT_NAME+'</div></div>';
+
+/* pétalos */
+const pe=$('petals');
+for(let i=0;i<14;i++){const p=document.createElement('span');p.className='p';
+  p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*9)+'s';
+  p.style.animationDelay=(-Math.random()*14)+'s';p.style.transform='scale('+(.6+Math.random()*.9)+')';pe.appendChild(p);}
+
+$('pairForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('num').value.replace(/\D/g,''),err=$('pairErr'),box=$('codebox');err.textContent='';
+  if(n.length<8||n.length>15){err.textContent='Ese número se ve raro. Ponlo completo, con código de país y solo números.';return;}
+  const btn=$('pairBtn');btn.disabled=true;btn.textContent='Preparando…';
+  try{
+    let code,demo=false;
+    if(API_URL){
+      const r=await fetch(API_URL.replace(/\/$/,'')+'/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:n})});
+      if(!r.ok)throw new Error('No pude generar el código. Intenta otra vez en un ratico.');
+      code=(await r.json()).code;
+    }else{
+      demo=true;const ab='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      code=Array.from({length:8},()=>ab[Math.floor(Math.random()*ab.length)]).join('');
+    }
+    box.innerHTML='<div>Tu código es</div><div class="code">'+code.replace(/(.{4})(.+)/,'$1-$2')+'</div>'+
+    '<ol class="steps"><li>Abre WhatsApp y ve a Dispositivos vinculados.</li><li>Toca Vincular dispositivo y luego Vincular con número de teléfono.</li><li>Pon el código y listo, ya eres parte 💗</li></ol>'+
+    (demo?'<p class="hint">Esto es una demo: todavía no hay servidor conectado.</p>':'');
+    box.classList.add('on');
+  }catch(ex){
+    box.classList.remove('on');err.textContent=ex.message||'Algo salió mal, intenta de nuevo.';
+  }
+  btn.disabled=false;btn.textContent='Dame mi código';
+});
+</script>
+</body>
+</html>
