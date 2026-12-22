@@ -3,69 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mochi Bot</title>
+<title>bot o algo así no se</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff3f7;--blush:#ffd9e6;--petal:#ffb8d1;--rose:#f2669a;--berry:#b02a63;--ink:#5b2342;--cream:#fffaf3;--lilac:#e6d9ff;
---head:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
+:root{--rose:#f2669a;--berry:#b02a63;--ink:#5b2342;--head:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
-body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;min-height:100vh;overflow-x:hidden;
-background-image:radial-gradient(circle at 1px 1px,#ffc9dc 1.5px,transparent 0);background-size:26px 26px}
-h1,h2{font-family:var(--head);font-weight:600;line-height:1.1}
-.wrap{max-width:520px;margin:0 auto;padding:0 20px 60px;position:relative;z-index:2}
-nav{display:flex;align-items:center;gap:10px;padding:18px 0;font-family:var(--head);font-size:1.3rem;font-weight:600}
-nav i{font-style:normal;background:var(--rose);color:#fff;border-radius:50% 50% 50% 12px;width:36px;height:36px;display:grid;place-items:center;font-size:1rem}
-.hello{margin:10px 0 22px}
-.hello h1{font-size:clamp(2.3rem,10vw,3.2rem);color:var(--berry)}
-.hello p{margin-top:10px;font-size:1.08rem;opacity:.9}
-.btn{font-family:var(--head);font-size:1.1rem;font-weight:500;border:0;cursor:pointer;background:var(--rose);color:#fff;width:100%;
-padding:15px 26px;border-radius:99px;box-shadow:0 5px 0 var(--berry);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--berry)}
-.btn:active{transform:translateY(5px);box-shadow:none}
-.btn:disabled{opacity:.7;cursor:wait}
-:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
-.pic{margin:34px 4px 30px;position:relative;transform:rotate(-3deg);background:#fff;border:4px solid #fff;border-radius:30px;
-box-shadow:0 10px 0 var(--petal),0 18px 30px rgba(176,42,99,.18);overflow:hidden;aspect-ratio:16/10}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.pic .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;font-family:var(--head);
-background:linear-gradient(135deg,#ff9dc0,#ffd9e6 60%,#e6d9ff);color:#fff;font-size:1.4rem}
-.pic .ph b{display:block;font-size:4rem;line-height:1.1}
-.bow{position:absolute;top:-6px;right:6px;font-size:2.6rem;transform:rotate(18deg);z-index:3;filter:drop-shadow(0 3px 0 rgba(176,42,99,.25))}
-.pic-wrap{position:relative}
-.panel{background:#fff;border:3px solid var(--ink);border-radius:28px 28px 28px 8px;padding:24px;box-shadow:8px 8px 0 var(--blush)}
-.panel h2{font-size:1.5rem;color:var(--berry);margin-bottom:6px}
-label{font-weight:700;display:block;margin:14px 0 6px}
-input{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--cream);border:2px solid var(--petal);border-radius:16px;padding:13px 16px}
-input:focus{outline:3px solid var(--rose);border-color:var(--rose)}
-.hint{font-size:.86rem;opacity:.8;margin:6px 0 16px}
-.err{color:#b3123c;font-weight:700;margin-top:10px;min-height:1.3em}
-.codebox{margin-top:20px;background:var(--lilac);border-radius:22px;padding:22px;text-align:center;display:none}
-.codebox.on{display:block;animation:pop .4s both}
-.code{font-family:var(--head);font-size:2.4rem;letter-spacing:.16em;color:var(--berry);font-weight:600;margin:4px 0 10px}
-.steps{text-align:left;font-size:.94rem;padding-left:20px}
-.steps li{margin:3px 0}
-.tip{margin-top:22px;text-align:center;font-size:.88rem;opacity:.8}
-@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
-/* pétalos */
-#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.p{position:absolute;top:-30px;width:12px;height:16px;background:var(--petal);border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);line-height:1.55;min-height:100vh;overflow-x:hidden;position:relative;
+background-color:#fff3f7;background-image:radial-gradient(circle at 1px 1px,#ffc9dc 1.5px,transparent 0);background-size:26px 26px}
+h1,h2{font-family:var(--head);font-weight:600;line-height:1.05}
+.wrap{max-width:480px;margin:0 auto;padding:0 22px 64px;position:relative;z-index:3}
+
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sp{position:absolute;animation:tw 3.5s ease-in-out infinite}
+.sp svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffb8dc)}
+.p{position:absolute;top:-30px;width:11px;height:15px;background:linear-gradient(135deg,#fff,#ffc4dd);border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){#petals{display:none}*{animation:none!important;transition:none!important}}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes open{from{clip-path:inset(-60px 50% -10px 50%)}to{clip-path:inset(-60px 0 -10px 0)}}
+
+
+/* banner de video */
+.banner{position:relative;z-index:0;width:100%;max-width:560px;margin:0 auto -38px;line-height:0}
+.banner video{display:block;width:100%;height:auto;background:#ffd9e8;
+-webkit-mask-image:linear-gradient(to bottom,#000 50%,rgba(0,0,0,.6) 76%,transparent 100%);mask-image:linear-gradient(to bottom,#000 50%,rgba(0,0,0,.6) 76%,transparent 100%)}
+.banner .blurzone{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+-webkit-mask-image:linear-gradient(to bottom,transparent,#000 80%);mask-image:linear-gradient(to bottom,transparent,#000 80%)}
+@media(min-width:600px){.banner video{
+-webkit-mask-image:linear-gradient(to bottom,#000 50%,rgba(0,0,0,.6) 76%,transparent 100%),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
+mask-image:linear-gradient(to bottom,#000 50%,rgba(0,0,0,.6) 76%,transparent 100%),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
+-webkit-mask-composite:source-in;mask-composite:intersect}}
+.sub{font-size:.92rem;opacity:.85;margin-bottom:2px}
+
+.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border:1.5px solid rgba(255,255,255,.95);border-radius:34px;padding:26px;
+box-shadow:0 18px 50px rgba(240,140,190,.28),0 0 0 6px rgba(255,255,255,.35),inset 0 0 30px rgba(255,255,255,.6)}
+.glass h2{font-size:1.5rem;color:var(--berry);margin-bottom:4px}
+label{font-weight:700;display:block;margin:14px 0 7px}
+input{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:rgba(255,255,255,.88);border:1.5px solid #ffc6e0;border-radius:20px;padding:14px 18px}
+input::placeholder{color:#b995ad}
+input:focus{outline:3px solid #f7a8cb;border-color:var(--rose)}
+.hint{font-size:.86rem;opacity:.8;margin:8px 0 18px}
+.btn{font-family:var(--head);font-size:1.08rem;font-weight:500;border:0;cursor:pointer;width:100%;color:#fff;padding:15px 26px;border-radius:99px;
+background:linear-gradient(100deg,#f56fa8,#c08cff 60%,#7fbfff);box-shadow:0 8px 22px rgba(192,140,255,.5),inset 0 2px 0 rgba(255,255,255,.55);
+transition:transform .15s,filter .15s;text-shadow:0 1px 6px rgba(120,40,110,.35)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.7;cursor:wait}
+.btn.ghost{background:rgba(255,255,255,.85);color:var(--berry);text-shadow:none;box-shadow:0 4px 14px rgba(240,111,165,.25);font-size:.92rem;padding:9px 20px;width:auto}
+:focus-visible{outline:3px solid #b02a63;outline-offset:3px}
+.err{color:#b3123c;font-weight:700;margin-top:12px;min-height:1.3em}
+
+/* tarjeta cuadrada que se voltea */
+.bobw{margin:46px 0 8px;animation:bob 7s ease-in-out infinite}
+.flip{perspective:1400px;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
+.fi{position:relative;width:100%;height:100%;transition:transform 1.1s cubic-bezier(.25,.9,.3,1.05);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:30px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+border:7px solid rgba(255,255,255,.92);box-shadow:0 0 0 2px #ffcfe6,0 0 36px 4px rgba(255,170,210,.65),0 22px 40px rgba(240,111,165,.28)}
+.front img{width:100%;height:100%;object-fit:cover;display:block}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 40%,rgba(255,180,215,.18))}
+.back{transform:rotateY(180deg);background:linear-gradient(165deg,#fff,#ffe8f2 55%,#fbe6ff)}
+.back .angel{position:absolute;top:2%;left:50%;transform:translateX(-50%);height:60%;max-width:92%;object-fit:contain;z-index:2;
+-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.ribbon{position:absolute;left:0;right:0;top:54%;z-index:1}
+.ribbon svg{display:block;width:100%;height:auto;overflow:visible;clip-path:inset(-60px 0 -10px 0)}
+.flip.on .ribbon svg{animation:open 1.2s .55s cubic-bezier(.2,.8,.2,1) both}
+.code{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--head);font-weight:600;
+font-size:clamp(1.6rem,8.4vw,2.3rem);letter-spacing:.16em;padding-left:.16em;color:#5e1a4a;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.flip.on .code{animation:pop .8s 1.2s both}
+#copy{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap}
+#copy:hover{transform:translateX(-50%) translateY(-2px)}
+
+#after{display:none;text-align:center;margin-top:18px}
+#after.on{display:block;animation:pop .7s .9s both}
+.steps{text-align:left;font-size:.94rem;padding-left:20px;margin:6px 6px 14px}
+.steps li{margin:4px 0}
+.note{font-size:.84rem;opacity:.8;margin-bottom:10px}
+.tip{margin-top:26px;text-align:center;font-size:.86rem;opacity:.85}
+@media(prefers-reduced-motion:reduce){#fx{display:none}*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div id="petals" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<div class="banner" aria-label="Portada">
+  <video id="bv" src="banner.mp4" poster="banner.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+  <div class="blurzone"></div>
+</div>
 <div class="wrap">
-  <nav><i>♡</i><span class="botname">Mochi Bot</span></nav>
 
-  <header class="hello">
-    <h1>Holi 🌸</h1>
-    <p>Conecta tu número y mete el bot a tu chat o a tus grupos. Tarda como un minutito.</p>
-  </header>
-
-  <div class="panel" id="conectar">
+  <div class="glass" id="conectar">
     <h2>Vincular mi número</h2>
+    <p class="sub">Conecta tu número y mete el bot a tu chat o a tus grupos. Tarda como un minutito.</p>
     <form id="pairForm" novalidate>
       <label for="num">Tu número de WhatsApp</label>
       <input id="num" inputmode="numeric" autocomplete="tel" placeholder="58412XXXXXXX">
@@ -73,41 +107,85 @@ input:focus{outline:3px solid var(--rose);border-color:var(--rose)}
       <button class="btn" type="submit" id="pairBtn">Dame mi código</button>
       <div class="err" id="pairErr" role="alert"></div>
     </form>
-    <div class="codebox" id="codebox" aria-live="polite"></div>
   </div>
 
-  <div class="pic-wrap">
-    <div class="bow" aria-hidden="true">🎀</div>
-    <div class="pic" id="pic"></div>
+  <div class="bobw">
+    <div class="flip" id="flip">
+      <div class="fi">
+        <div class="face front"><img id="dog" alt="" referrerpolicy="no-referrer"></div>
+        <div class="face back" aria-live="polite">
+          <img class="angel" id="angel" alt="" referrerpolicy="no-referrer">
+          <div class="ribbon">
+            <svg id="rb" viewBox="0 0 400 96" aria-hidden="true"></svg>
+            <div class="code" id="code"></div>
+          </div>
+          <button class="btn ghost" type="button" id="copy">Copiar código</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <p class="tip">Mejor usa un número secundario, por si WhatsApp se pone intenso 🙈<br>Los comandos los ves en el chat con /menu</p>
+  <div id="after">
+    <ol class="steps">
+      <li>Abre WhatsApp y ve a Dispositivos vinculados.</li>
+      <li>Toca Vincular dispositivo y luego Vincular con número de teléfono.</li>
+      <li>Escribe el código de la tarjeta y listo.</li>
+    </ol>
+    <p class="note" id="demoNote"></p>
+    <button class="btn ghost" type="button" id="again">Pedir otro código</button>
+  </div>
+
+  <p class="tip">Mejor usa un número secundario, por si WhatsApp se pone intenso.<br>Los comandos los ves en el chat con /menu</p>
 </div>
 
 <script>
 /* ===== CONFIG ===== */
-const BOT_NAME = "Mochi Bot";
-const IMG_URL  = "";   // link de tu imagen o gif (opcional)
-const API_URL  = "https://mmmm-no-se-production.up.railway.app";   // servidor del bot
+const BOT_NAME = "bot o algo así no se";
+const API_URL  = "https://mmmm-no-se-production.up.railway.app";
+const DOG_URL   = "https://i.postimg.cc/BvDMHVQ8/IMG-4995.jpg";
+const ANGEL_URL = "https://i.postimg.cc/J0hN66mr/IMG-4999.jpg";
+// Por dónde sale el arcoíris de la imagen de la angelita: 0 = izquierda, 100 = derecha
+const RAINBOW_X = 50;
 /* ================== */
 const $=id=>document.getElementById(id);
-document.querySelectorAll('.botname').forEach(e=>e.textContent=BOT_NAME);
 document.title=BOT_NAME;
-const pic=$('pic');
-if(IMG_URL){const i=new Image();i.alt='';i.src=IMG_URL;pic.appendChild(i);}
-else pic.innerHTML='<div class="ph"><div><b>🌸</b>'+BOT_NAME+'</div></div>';
+$('dog').src=DOG_URL; $('angel').src=ANGEL_URL;
 
-/* pétalos */
-const pe=$('petals');
-for(let i=0;i<14;i++){const p=document.createElement('span');p.className='p';
-  p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*9)+'s';
-  p.style.animationDelay=(-Math.random()*14)+'s';p.style.transform='scale('+(.6+Math.random()*.9)+')';pe.appendChild(p);}
+/* video del banner: reproducir (o dejar la imagen si el telefono no deja) */
+(function(){
+  const v=$('bv'); v.muted=true;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.pause();return;}
+  const go=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  go(); document.addEventListener('touchstart',go,{once:true}); v.addEventListener('click',go);
+})();
 
+/* destellos y petalos */
+(function(){
+  const fx=$('fx'), r=(a,b)=>a+Math.random()*(b-a);
+  const star='<svg viewBox="0 0 20 20"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8Z" fill="#fff"/></svg>';
+  for(let i=0;i<16;i++){const s=document.createElement('div');s.className='sp';const z=r(8,20);
+    s.style.cssText=`width:${z}px;height:${z}px;left:${r(2,96)}%;top:${r(2,96)}%;animation-delay:${-r(0,4)}s;animation-duration:${r(2.5,5)}s`;
+    s.innerHTML=star;fx.appendChild(s);}
+  for(let i=0;i<9;i++){const p=document.createElement('span');p.className='p';
+    p.style.cssText=`left:${r(0,100)}%;animation-duration:${r(10,19)}s;animation-delay:${-r(0,16)}s;transform:scale(${r(.6,1.4)})`;fx.appendChild(p);}
+})();
+
+/* arcoiris que se curva y se vuelve recto */
+(function(){
+  const cx=Math.round(400*RAINBOW_X/100);
+  const d=`M${cx} -30 C${cx} 8 ${cx+18} 48 ${cx+66} 48 L420 48 M${cx} -30 C${cx} 8 ${cx-18} 48 ${cx-66} 48 L-20 48`;
+  const cols=['#ff9fb0','#ffc7a0','#fff3ac','#bdf2cc','#add9ff','#c8bcff','#f4bdff'];
+  $('rb').innerHTML=cols.map((c,i)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${70-i*10}"/>`).join('');
+})();
+
+/* pedir el codigo y voltear la tarjeta */
+let lastCode='';
+const flip=$('flip'), after=$('after');
 $('pairForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const n=$('num').value.replace(/\D/g,''),err=$('pairErr'),box=$('codebox');err.textContent='';
+  const n=$('num').value.replace(/\D/g,''), err=$('pairErr'); err.textContent='';
   if(n.length<8||n.length>15){err.textContent='Ese número se ve raro. Ponlo completo, con código de país y solo números.';return;}
-  const btn=$('pairBtn');btn.disabled=true;btn.textContent='Preparando…';
+  const btn=$('pairBtn'); btn.disabled=true; btn.textContent='Preparando...';
   try{
     let code,demo=false;
     if(API_URL){
@@ -118,14 +196,25 @@ $('pairForm').addEventListener('submit',async e=>{
       demo=true;const ab='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       code=Array.from({length:8},()=>ab[Math.floor(Math.random()*ab.length)]).join('');
     }
-    box.innerHTML='<div>Tu código es</div><div class="code">'+code.replace(/(.{4})(.+)/,'$1-$2')+'</div>'+
-    '<ol class="steps"><li>Abre WhatsApp y ve a Dispositivos vinculados.</li><li>Toca Vincular dispositivo y luego Vincular con número de teléfono.</li><li>Pon el código y listo, ya eres parte 💗</li></ol>'+
-    (demo?'<p class="hint">Esto es una demo: todavía no hay servidor conectado.</p>':'');
-    box.classList.add('on');
+    lastCode=code.replace(/(.{4})(.+)/,'$1-$2'); $('code').textContent=lastCode;
+    $('demoNote').textContent=demo?'Esto es una demo: todavía no hay servidor conectado.':'';
+    flip.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>{flip.classList.add('on');after.classList.add('on');},350);
   }catch(ex){
-    box.classList.remove('on');err.textContent=ex.message||'Algo salió mal, intenta de nuevo.';
+    flip.classList.remove('on');after.classList.remove('on');
+    err.textContent=ex.message||'Algo salió mal, intenta de nuevo.';
   }
-  btn.disabled=false;btn.textContent='Dame mi código';
+  btn.disabled=false; btn.textContent='Dame mi código';
+});
+$('again').addEventListener('click',()=>{
+  flip.classList.remove('on');after.classList.remove('on');
+  $('conectar').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('copy').addEventListener('click',async()=>{
+  const b=$('copy');
+  try{await navigator.clipboard.writeText(lastCode.replace('-',''));b.textContent='Copiado';}
+  catch{b.textContent='Mantén presionado el código';}
+  setTimeout(()=>b.textContent='Copiar código',2200);
 });
 </script>
 </body>
